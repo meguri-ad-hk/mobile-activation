@@ -12,6 +12,7 @@
   gtag('js', new Date());
 
   gtag('config', 'AW-18497496047');
+  gtag('config', 'G-22L3VQ8CMY');
 </script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#ff008c" name="theme-color"/>
@@ -1326,7 +1327,18 @@ header.topbar .logo{width:128px}
   transition: none;
 }.panorama-frame {
   transition: none;
-}}</style>
+}}
+/* Guides homepage module: editorial links, shared brand tokens and section heading. */
+#guides-home .guides-home-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--v2-space-lg);align-items:start}
+
+#guides-home .section-head{min-width:0}
+#guides-home .guides-home-link{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:var(--v2-space-sm);padding:var(--v2-space-sm) 0;text-decoration:none;border-bottom:1px solid var(--v2-rule);font-weight:500;font-size:1rem;line-height:1.5;color:var(--v2-ink)}
+#guides-home .guides-home-link:first-child{padding-top:0}#guides-home .guides-home-link:hover .guide-home-title{color:var(--pink);text-decoration:underline;text-underline-offset:4px}
+#guides-home .guides-home-all{display:flex;justify-content:flex-end;margin-top:var(--v2-space-md)}
+#guides-home .guides-home-all a{display:inline-flex;align-items:center;gap:.45em;font-weight:800;color:var(--pink);text-decoration:none;font-size:.91rem}
+#guides-home .guides-home-all a .guide-home-title{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:640px){#guides-home .guides-home-layout{grid-template-columns:1fr;gap:0}}
+</style>
 <!-- MEGURI Homepage Design System v2 — preview only; not deployed. --></head>
 <body>
 <header class="topbar">
@@ -1403,7 +1415,8 @@ header.topbar .logo{width:128px}
 <article class="p2-gi-card"><figure class="p2-gi-photo"><picture><source media="(max-width: 640px)" srcset="/images/HOME_GLOBAL_INSPIRATION_SAMPLING_ACTIVATION_MOBILE.png"/><img alt="AI 概念圖：流動雪糕車進行試食與街頭互動" decoding="async" loading="lazy" src="/images/HOME_GLOBAL_INSPIRATION_SAMPLING_ACTIVATION_DESKTOP.png"/></picture></figure><div class="p2-gi-head"><span class="p2-gi-number">SAMPLING / ACTIVATION</span><h3>Little Moons</h3><span class="p2-gi-type">UK · Activation / Experience</span></div><div class="p2-gi-body"><p>以流動雪糕車配合產品試食及街頭互動，讓受眾透過實際體驗認識品牌。</p></div></article>
 <article class="p2-gi-card"><figure class="p2-gi-photo"><picture><source media="(max-width: 640px)" srcset="/images/HOME_GLOBAL_INSPIRATION_CREATIVE_VEHICLE_MOBILE.png"/><img alt="AI 概念圖：移動式品牌展示車結合體驗及現場活動" decoding="async" loading="lazy" src="/images/HOME_GLOBAL_INSPIRATION_CREATIVE_VEHICLE_DESKTOP.png"/></picture></figure><div class="p2-gi-head"><span class="p2-gi-number">CREATIVE VEHICLE</span><h3>Adidas Fútbol Society</h3><span class="p2-gi-type">US · Visibility / Activation / Experience</span></div><div class="p2-gi-body"><p>以特製展示車結合產品陳列與現場活動，讓車輛成為品牌故事的一部分。</p></div></article>
 </div><div class="p2-gi-actions"><p class="p2-gi-disclaimer">圖片為 AI 創意示意</p><a class="p2-text-link" href="/global-inspiration.html">探索更多全球品牌案例</a></div>
-</section><section aria-labelledby="faq-heading" class="section" id="faq">
+</section><section class="section shell" id="guides-home" aria-labelledby="guides-home-title"><div class="guides-home-layout"><div class="section-head"><h2 id="guides-home-title">MEGURI <span>GUIDES</span></h2></div><div><a class="guides-home-link" href="guides/beyond-price.html"><span class="guide-home-title">流動廣告車的選擇 價格以外的考量</span></a><a class="guides-home-link" href="guides/pricing.html"><span class="guide-home-title">香港流動廣告車收費指南</span></a><a class="guides-home-link" href="guides/one-stop.html"><span class="guide-home-title">一站式流動宣傳服務包括甚麼</span></a><a class="guides-home-link" href="guides/product-launch.html"><span class="guide-home-title">利用流動廣告車推廣新產品</span></a><a class="guides-home-link" href="guides/mobile-popup.html"><span class="guide-home-title">流動快閃店與品牌體驗</span></a><div class="guides-home-all"><a href="/guides/"><span class="guide-home-title">瀏覽全部指南</span><span aria-hidden="true">→</span></a></div></div></div></section>
+<section aria-labelledby="faq-heading" class="section" id="faq">
 <div class="shell">
 <div class="section-head"><h2 id="faq-heading">F<span>A</span>Q</h2></div>
 <div class="p3-faq-grid"><article class="p3-faq-card"><h3> MEGURI 有哪些流動廣告車及推廣形式？</h3><p>目前網站展示九款車型，包括流動廣告車、迷你宣傳車、展示廣告車、小型流動廣告車、Volkswagen T2 復古廣告車、雪糕車、電車巡遊、水晶巴士及品牌展示三輪車。可按品牌展示、街頭推廣或互動體驗等需要選擇。</p></article><article class="p3-faq-card"><h3> 租用流動廣告車需要提前多久安排？</h3><p>實際準備時間視乎車型檔期、車身設計製作、活動安排及所需審批而定。建議確定初步日期後及早查詢，以便評估可行時間表。</p></article><article class="p3-faq-card"><h3> MEGURI 可以提供哪些活動策劃及執行支援？</h3><p>可按項目需要協調車輛、設計製作、推廣人員、活動流程及現場執行安排；具體服務範圍會按項目另行確認。</p></article><article class="p3-faq-card"><h3> 查詢報價時需要提供哪些資料？</h3><p>建議提供推廣目標、預計日期、地區、日數及預算。如尚未選定車型，亦可先透過表格或 WhatsApp 分享初步構思，我們會協助評估合適方案。</p></article></div><div class="p3-faq-cta"><a class="p3-faq-more" href="/faq.html">查看更多常見問題</a></div></div>
@@ -1431,7 +1444,7 @@ header.topbar .logo{width:128px}
 </section>
 </main>
 <footer>
-<div aria-label="網站導覽與車型介紹" class="meguri-footer-sitemap shell"><div class="meguri-footer-sitemap-inner"><nav aria-label="網站導覽"><h2>網站導覽</h2><div class="meguri-footer-sitemap-links"><a href="/">首頁</a><a href="/#about">服務特色</a><a href="/#formats">廣告車款</a><a href="/#global-inspiration">靈感案例</a><a href="/#process">啟動流程</a><a href="/faq.html">常見問題</a><a href="/#enquiry">聯絡我們</a></div></nav><nav aria-label="車型介紹"><h2>車型介紹</h2><div class="meguri-footer-sitemap-links"><a href="/moving-showroom/">流動廣告車</a><a href="/display-truck/">展示廣告車</a><a href="/small-truck/">小型流動廣告車</a><a href="/mini-promo-van/">迷你宣傳車</a><a href="/volkswagen-t2/">Volkswagen T2 復古廣告車</a><a href="/ice-cream-truck/">雪糕車</a><a href="/tram-parade/">電車巡遊</a><a href="/crystal-bus/">水晶巴士</a><a href="/display-tricycle/">品牌展示三輪車</a></div></nav></div></div><div class="footer-inner shell">
+<div aria-label="網站導覽與車型介紹" class="meguri-footer-sitemap shell"><div class="meguri-footer-sitemap-inner"><nav aria-label="網站導覽"><h2>網站導覽</h2><div class="meguri-footer-sitemap-links"><a href="/">首頁</a><a href="/#about">服務特色</a><a href="/#formats">廣告車款</a><a href="/#global-inspiration">靈感案例</a><a href="/#process">啟動流程</a><a href="/faq.html">常見問題</a><a href="/guides/">實用指南</a><a href="/#enquiry">聯絡我們</a></div></nav><nav aria-label="車型介紹"><h2>車型介紹</h2><div class="meguri-footer-sitemap-links"><a href="/moving-showroom/">流動廣告車</a><a href="/display-truck/">展示廣告車</a><a href="/small-truck/">小型流動廣告車</a><a href="/mini-promo-van/">迷你宣傳車</a><a href="/volkswagen-t2/">Volkswagen T2 復古廣告車</a><a href="/ice-cream-truck/">雪糕車</a><a href="/tram-parade/">電車巡遊</a><a href="/crystal-bus/">水晶巴士</a><a href="/display-tricycle/">品牌展示三輪車</a></div></nav></div></div><div class="footer-inner shell">
 <div class="footer-brand"><a aria-label="MEGURI 首頁" class="logo" href="#top"><img alt="MEGURI" height="146" loading="lazy" src="/images/meguri-header-logo-tight.png" width="865"/></a></div>
 <div class="footer-contacts">
 <a aria-label="Instagram @meguri.ad" class="footer-contact" href="https://www.instagram.com/meguri.ad/" rel="noopener noreferrer" target="_blank">
