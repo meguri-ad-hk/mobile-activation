@@ -214,7 +214,7 @@
 }@media (max-width:640px) {
   #process { padding:var(--v2-section-mobile) 0; }
   #process .process-head { margin-bottom:18px; }
-  #process .process-grid { padding:7px 16px; border-radius:12px; }
+  #process .process-grid { padding:8px 17px; border-radius:12px; }
   #process .process-step { grid-template-columns:34px minmax(0,1fr);column-gap:11px;row-gap:11px;padding:19px 0; }
   #process .process-icon { width:32px;height:32px; }
   #process .process-icon svg { width:17px;height:17px; }
@@ -222,7 +222,7 @@
   #process .process-title { font-size:.91rem; }
   #process .process-zh-inline { font-size:.85rem; }
   #process .process-heading { gap:7px 10px; align-items:baseline; }
-  #process .process-step p { font-size:.9rem;line-height:1.62; }
+  #process .process-step p { font-size:.9rem;line-height:1.54; text-wrap:pretty; }
   #process .process-photo { aspect-ratio:4/3;max-height:none;border-radius:12px; }
 }@media (max-width:370px) {
   #process .process-heading { column-gap:6px; }
@@ -1289,10 +1289,10 @@ text-align: left;justify-self: start;max-width: none;}footer .footer-brand .logo
 header.topbar .logo{width:128px}
 .nav-cta{min-height:40px;font-size:.8rem;padding:8px 13px}
 .panorama-stage{height:100svh;min-height:0;max-height:none}
-.panorama-frame{background:#193d71;overflow:hidden}
+.panorama-frame{background:#193d71;overflow:hidden;transition:none}
 /* Portrait backgrounds are final artwork only; no blurred duplicates or baked-in UI. */
 .panorama-frame::before{display:none}
-.panorama-frames .panorama-frame img{position:relative;z-index:1;object-fit:cover;object-position:center center}
+.panorama-frames .panorama-frame img{position:relative;z-index:1;object-fit:cover;object-position:center center;transform:translateY(-3.5%) scale(1.10);transform-origin:center center}
 /* Mobile upper-sky copy zone; retains fully independent HTML typography. */
 .panorama-shade{background:linear-gradient(180deg,rgba(4,23,48,.34) 0%,rgba(4,23,48,.16) 46%,transparent 70%,rgba(8,16,24,.18) 100%),linear-gradient(90deg,rgba(4,20,40,.45) 0%,rgba(4,20,40,.12) 60%,transparent 100%)}
 .panorama-inner{height:100%;min-height:0;align-items:flex-start;padding-top:clamp(170px,23svh,225px);padding-bottom:90px}
@@ -1339,8 +1339,8 @@ header.topbar .logo{width:128px}
 <main id="top">
 <section aria-label="MEGURI brand activation hero" class="meguri-panorama"><div aria-label="MEGURI brand activation scenes" aria-roledescription="carousel" class="panorama-stage" id="panorama-stage"><div class="panorama-frames">
 <div aria-hidden="false" class="panorama-frame is-active" data-slide="0"><picture><source media="(max-width:640px)" srcset="/images/hero-mobile-moving-showroom.webp"/><img alt="MEGURI Moving Showroom 品牌活動車與受眾互動" fetchpriority="high" height="900" src="/images/carousel.1.webp" width="1920"/></picture></div>
-<div aria-hidden="true" class="panorama-frame" data-slide="1"><picture><source media="(max-width:640px)" srcset="/images/hero-mobile-volkswagen-t2.webp"/><img alt="MEGURI 雪糕車街頭推廣" height="900" loading="lazy" src="/images/carousel.2.webp" width="1920"/></picture></div>
-<div aria-hidden="true" class="panorama-frame" data-slide="2"><picture><source media="(max-width:640px)" srcset="/images/hero-mobile-ice-cream-truck.webp"/><img alt="MEGURI Volkswagen T2 復古品牌活動" height="900" loading="lazy" src="/images/carousel.3.webp" width="1920"/></picture></div>
+<div aria-hidden="true" class="panorama-frame" data-slide="1"><picture><source media="(max-width:640px)" srcset="/images/hero-mobile-volkswagen-t2.webp"/><img alt="MEGURI Volkswagen T2 復古品牌活動" height="900" loading="lazy" src="/images/carousel.2.webp" width="1920"/></picture></div>
+<div aria-hidden="true" class="panorama-frame" data-slide="2"><picture><source media="(max-width:640px)" srcset="/images/hero-mobile-ice-cream-truck.webp"/><img alt="MEGURI 雪糕車街頭推廣" height="900" loading="lazy" src="/images/carousel.3.webp" width="1920"/></picture></div>
 </div><div aria-hidden="true" class="panorama-shade"></div><div class="panorama-inner shell"><div class="panorama-copy"><h1 class="panorama-heading">BRING<br/>YOUR BRAND<br/><span>OUTSIDE</span></h1><p class="panorama-zh">讓品牌<span>出發</span></p></div></div>
 <div aria-label="選擇 Hero 圖片" class="panorama-dots" role="group"><button aria-current="true" aria-label="顯示第 1 張圖片" class="panorama-dot is-active" data-index="0" type="button"></button><button aria-label="顯示第 2 張圖片" class="panorama-dot" data-index="1" type="button"></button><button aria-label="顯示第 3 張圖片" class="panorama-dot" data-index="2" type="button"></button></div></div></section>
 <section class="section shell" id="about">
@@ -1362,28 +1362,28 @@ header.topbar .logo{width:128px}
 <svg fill="none" viewbox="0 0 32 32"><rect height="20" rx="2" stroke="currentColor" stroke-width="1.8" width="15" x="7" y="4"></rect><path d="M11 9h7M11 13h7M11 17h4" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path><path d="M20 19.5h5.5a2 2 0 0 1 2 2V25a2 2 0 0 1-2 2H23l-2.5 2v-2H20a2 2 0 0 1-2-2v-3.5a2 2 0 0 1 2-2Z" fill="#fff0f8" stroke="currentColor" stroke-width="1.6"></path></svg>
 </span>
 <div class="process-heading"><span class="process-number">01</span><span class="process-title">BRIEF</span><span aria-hidden="true" class="process-separator"></span><span class="process-zh-inline">了解需求</span></div>
-<p>了解品牌推廣目標、目標受眾、活動需要及預期成果。</p>
+<p>了解品牌目標、目標受眾及活動需求。</p>
 </article>
 <article class="process-step">
 <span aria-hidden="true" class="process-icon">
 <svg fill="none" viewbox="0 0 32 32"><path d="M4.5 9 11 6l10 3 6.5-3v17L21 26l-10-3-6.5 3V9Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M11 6v17M21 9v17" stroke="currentColor" stroke-width="1.5"></path><path d="M22.5 4.5a4 4 0 1 1 8 0c0 3-4 7-4 7s-4-4-4-7Z" fill="#fff0f8" stroke="currentColor" stroke-width="1.6"></path><circle cx="26.5" cy="4.5" fill="currentColor" r="1.2"></circle></svg>
 </span>
 <div class="process-heading"><span class="process-number">02</span><span class="process-title">PLAN</span><span aria-hidden="true" class="process-separator"></span><span class="process-zh-inline">策劃方案</span></div>
-<p>配對合適車型，規劃推廣形式、活動地點及執行安排。</p>
+<p>配對合適車型，規劃活動形式與執行安排。</p>
 </article>
 <article class="process-step">
 <span aria-hidden="true" class="process-icon">
 <svg fill="none" viewbox="0 0 32 32"><path d="m18.8 4 .8 3.1a9.9 9.9 0 0 1 2.2.9l2.7-1.6 2.2 2.2-1.6 2.7c.4.7.7 1.4.9 2.2l3.1.8v3.1l-3.1.8a9.9 9.9 0 0 1-.9 2.2l1.6 2.7-2.2 2.2-2.7-1.6a9.9 9.9 0 0 1-2.2.9l-.8 3.1h-3.1l-.8-3.1a9.9 9.9 0 0 1-2.2-.9L10 25.3l-2.2-2.2 1.6-2.7a9.9 9.9 0 0 1-.9-2.2l-3.1-.8v-3.1l3.1-.8c.2-.8.5-1.5.9-2.2L7.8 8.6 10 6.4 12.7 8a9.9 9.9 0 0 1 2.2-.9l.8-3.1h3.1Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path><circle cx="17.25" cy="15.85" r="4" stroke="currentColor" stroke-width="1.7"></circle></svg>
 </span>
 <div class="process-heading"><span class="process-number">03</span><span class="process-title">PREPARE</span><span aria-hidden="true" class="process-separator"></span><span class="process-zh-inline">準備執行</span></div>
-<p>協調車輛、設計製作、活動物資及現場推廣人員。</p>
+<p>協調車輛、製作物資及現場推廣人員。</p>
 </article>
 <article class="process-step">
 <span aria-hidden="true" class="process-icon">
 <svg fill="none" viewbox="0 0 32 32"><path d="M5 14v4h5l10 5V9l-10 5H5Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"></path><path d="m10 18 1.5 7h4L14 20" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M24 11.5 28 9M24.5 16H30M24 20.5l4 2.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg>
 </span>
 <div class="process-heading"><span class="process-number">04</span><span class="process-title">LAUNCH</span><span aria-hidden="true" class="process-separator"></span><span class="process-zh-inline">現場推廣</span></div>
-<p>按計劃展開品牌推廣，協調活動流程及現場執行。</p>
+<p>展開品牌推廣，協調活動流程及現場執行。</p>
 </article>
 </div>
 </div>
