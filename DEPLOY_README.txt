@@ -1,12 +1,18 @@
-MEGURI — VEHICLE PAGES V7 MASTER / GITHUB DEPLOYMENT
+MEGURI Vehicle Service Pages v10 — Desktop Hero Final Refinement
 
-Scope: nine vehicle service pages, including approved Moving Showroom v7 and eight migrated pages.
-Upload the nine directories to GitHub Pages site root; preserve existing homepage and other files.
-Do not replace the homepage index.html.
-Shared assets included: images/meguri-header-logo-tight.png and images/HOME_OUR_VEHICLES_MOVING_SHOWROOM.webp.
-Other eight vehicle photos are referenced by their original /images/HOME_OUR_VEHICLES_*.webp paths and MUST ALREADY EXIST in the deployed repository. They were not provided in this working copy.
+UPLOAD
+Upload the nine vehicle folders to the existing GitHub Pages root, replacing matching /<vehicle>/index.html files. Preserve the existing /images/ library; do NOT replace the homepage /index.html.
 
-Locked system: approved v7 masthead and footer, noun-based headings, 3 vehicle features, four planning cards, homepage FAQ component, CTA without arrows, primary CTA bottom-right, smart paragraphing, no decorative numbers, master typography / section spacing.
-Existing SEO metadata is preserved from the previous page of each vehicle. Page-specific marketing text has been edited to distinguish its vehicle's characteristics and constraints. Original vehicle-specific planning and FAQ content was preserved.
+DESKTOP ONLY (>900px)
+- Vehicle photo on LEFT; editorial heading, two paragraphs and WhatsApp CTA on RIGHT.
+- Desktop H1 scale reduced by approximately 15%; approved body copy, line-height and section spacing untouched.
+- Original hero image URLs and markup unchanged.
 
-NOTE: This is a deployment package built from available source HTML. Test LIVE site assets, mobile navigation, responsive text wraps and GA conversions after upload. No claim of live end-to-end verification.
+MOBILE/TABLET (<=900px)
+- Original v9 CSS, heading size, spacing, content order and CTA layout NOT MODIFIED.
+
+PRESERVED
+Header/footer, sections, four compact Planning cards, FAQ component, no CTA arrows, SEO, canonical, Google Tag and WhatsApp conversion code. Homepage Formspree untouched.
+
+IMPORTANT
+Only the Moving Showroom vehicle image and site header logo are packaged. The other eight original vehicle images must continue to exist at their established absolute /images/ paths on the live site. The supplied ZIP cannot verify those live assets or actual Google Ads conversion logging.
