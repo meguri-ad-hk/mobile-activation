@@ -462,6 +462,28 @@ header.topbar .mobile-nav-panel[hidden]{display:none!important}header.topbar .mo
   gtag('config', 'AW-18497496047');
   gtag('config', 'G-22L3VQ8CMY');
 </script>
+
+<style id="meguri-motion-v11">/* MEGURI Motion System v1.1: independent entrance effects; no layout changes. */
+[data-mg-reveal] {--mg-x:0px;--mg-y:0px;--mg-duration:1650ms;--mg-delay:0ms;}
+[data-mg-reveal="right"] {--mg-x:32px;--mg-duration:1800ms;}
+[data-mg-reveal="up"] {--mg-y:24px;--mg-duration:1700ms;}
+#formats [data-mg-reveal="right"] {--mg-duration:1950ms;}
+[data-mg-reveal].mg-pending {opacity:0;}
+[data-mg-reveal].mg-entering {animation:mg-reveal var(--mg-duration) cubic-bezier(.4,0,.2,1) var(--mg-delay) both;}
+@keyframes mg-reveal {from {opacity:0;transform:translate3d(var(--mg-x),var(--mg-y),0);} to {opacity:1;transform:translate3d(0,0,0);}}
+/* Contain transient horizontal displacement without touching the swipe track. */
+body {overflow-x:clip;}
+@media(max-width:767px) {
+ [data-mg-reveal] {--mg-duration:1800ms;--mg-delay:0ms!important;}
+ [data-mg-reveal="right"] {--mg-x:16px;--mg-duration:1950ms;}
+ [data-mg-reveal="up"] {--mg-y:16px;--mg-duration:1750ms;}
+ #formats [data-mg-reveal="right"] {--mg-duration:1950ms;}
+}
+@media(prefers-reduced-motion:reduce) {
+ [data-mg-reveal].mg-pending,[data-mg-reveal].mg-entering {opacity:1;animation:none;transform:none;}
+ #formats .p3-vehicle-card {transition:none;}
+}
+</style>
 </head><body><header class="topbar">
 <nav aria-label="主選單" class="nav shell">
 <a aria-label="MEGURI 首頁" class="logo" href="/#top"><img alt="MEGURI" height="146" src="/images/meguri-header-logo-tight.png" width="865"/></a>
@@ -525,4 +547,36 @@ function gtag_report_conversion(url) {
   document.addEventListener('click', (event) => { if (!panel.hidden && !header.contains(event.target)) setOpen(false); });
   window.addEventListener('resize', () => { if (window.innerWidth > 640) setOpen(false); });
 })();</script>
+
+<script id="meguri-motion-v11-engine">
+/* MEGURI Motion System v1.1 — viewport-height trigger; once per page load. */
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches)return;
+ const mapping=[[".gi-case > .shell","up"],[".gi-end > .shell","fade"]];
+ for(const [selector,type,stagger] of mapping) {
+  document.querySelectorAll(selector).forEach((el,i)=>{
+   el.dataset.mgReveal=type;
+   if(stagger) el.style.setProperty('--mg-delay',Math.min(i*stagger,240)+'ms');
+  });
+ }
+ const targets=[...document.querySelectorAll('[data-mg-reveal]')];
+ const pending=new Set(); let frame=0;
+ const viewport=()=>window.visualViewport ? window.visualViewport.height : window.innerHeight;
+ const clear=el=>{pending.delete(el);el.classList.remove('mg-pending','mg-entering');};
+ const reveal=(el,animate)=>{clear(el);if(!animate||reduced.matches)return;el.classList.add('mg-entering');const finish=()=>el.classList.remove('mg-entering');el.addEventListener('animationend',finish,{once:true});setTimeout(finish,3000);};
+ const check=()=>{frame=0;const edge=viewport()*.8;for(const el of pending){const r=el.getBoundingClientRect();if(r.top<=edge)reveal(el,r.bottom>0);}};
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(check);};
+ try {
+  for(const el of targets){if(el.getBoundingClientRect().top>viewport()*.8){pending.add(el);el.classList.add('mg-pending');}}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule,{passive:true});window.visualViewport.addEventListener('scroll',schedule,{passive:true});}
+  document.addEventListener('focusin',e=>{const el=e.target.closest('[data-mg-reveal]');if(el)clear(el);});
+  const change=()=>{if(reduced.matches)targets.forEach(clear);};
+  if(reduced.addEventListener)reduced.addEventListener('change',change);else if(reduced.addListener)reduced.addListener(change);
+  window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule);schedule();
+ }catch(error){targets.forEach(clear);}
+})();
+</script>
 </body></html>

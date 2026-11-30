@@ -723,7 +723,9 @@
   transform: scale(1);
   transform-origin: center;
   transition: transform 520ms ease;
-}@media (hover: hover) and (pointer: fine) {
+}#formats .p3-vehicle-card:focus-within {border-color:var(--pink);}
+@media (hover: hover) and (pointer: fine) {
+  #formats .p3-vehicle-card:hover {border-color:var(--pink);}
   #formats .p3-vehicle-card:hover .p3-vehicle-frame>img {
     transform: scale(1.035);
   }
@@ -943,6 +945,7 @@
   border-radius: 12px;
   border: 1px solid #eee7eb;
   box-shadow: none;
+  transition: border-color 250ms ease;
 }#formats .p3-vehicle-copy {
   padding: 21px 22px 23px;
   display: flex;
@@ -1345,6 +1348,27 @@ header.topbar .logo{width:128px}
 #guides-home .guides-home-all a{display:inline-flex;align-items:center;gap:.45em;font-weight:800;color:var(--pink);text-decoration:none;font-size:.91rem}
 #guides-home .guides-home-all a .guide-home-title{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:767px){#guides-home .guides-home-list{grid-template-columns:1fr;gap:0}}
+
+/* MEGURI Motion System v1.1: independent entrance effects; no layout changes. */
+[data-mg-reveal] {--mg-x:0px;--mg-y:0px;--mg-duration:1650ms;--mg-delay:0ms;}
+[data-mg-reveal="right"] {--mg-x:32px;--mg-duration:1800ms;}
+[data-mg-reveal="up"] {--mg-y:24px;--mg-duration:1700ms;}
+#formats [data-mg-reveal="right"] {--mg-duration:1950ms;}
+[data-mg-reveal].mg-pending {opacity:0;}
+[data-mg-reveal].mg-entering {animation:mg-reveal var(--mg-duration) cubic-bezier(.4,0,.2,1) var(--mg-delay) both;}
+@keyframes mg-reveal {from {opacity:0;transform:translate3d(var(--mg-x),var(--mg-y),0);} to {opacity:1;transform:translate3d(0,0,0);}}
+/* Contain transient horizontal displacement without touching the swipe track. */
+body {overflow-x:clip;}
+@media(max-width:767px) {
+ [data-mg-reveal] {--mg-duration:1800ms;--mg-delay:0ms!important;}
+ [data-mg-reveal="right"] {--mg-x:16px;--mg-duration:1950ms;}
+ [data-mg-reveal="up"] {--mg-y:16px;--mg-duration:1750ms;}
+ #formats [data-mg-reveal="right"] {--mg-duration:1950ms;}
+}
+@media(prefers-reduced-motion:reduce) {
+ [data-mg-reveal].mg-pending,[data-mg-reveal].mg-entering {opacity:1;animation:none;transform:none;}
+ #formats .p3-vehicle-card {transition:none;}
+}
 </style>
 <!-- MEGURI Homepage Design System v2 — preview only; not deployed. --></head>
 <body>
@@ -1414,7 +1438,7 @@ header.topbar .logo{width:128px}
 <button aria-controls="format-slider" aria-label="下一款車型" class="format-arrow" data-step="1" type="button"><svg aria-hidden="true" fill="none" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
 </div>
 </div></div>
-<div aria-label="九款車型，左右滑動瀏覽" class="format-grid" id="format-slider" role="region" tabindex="0"><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Moving Showroom 流動廣告車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_MOVING_SHOWROOM.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">BRAND EXPERIENCE</div><h3 class="p3-vehicle-name">Moving Showroom</h3><p class="p3-vehicle-zh">流動廣告車</p><p class="p3-vehicle-desc">流動展示與交流，打造品牌體驗。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">新品發佈 · 產品展示 · 客戶體驗</p><a class="p3-vehicle-more" href="/moving-showroom/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Mini Promo Van 迷你宣傳車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_MINI_PROMO_VAN.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">STREET ACTIVATION</div><h3 class="p3-vehicle-name">Mini Promo Van</h3><p class="p3-vehicle-zh">迷你宣傳車</p><p class="p3-vehicle-desc">小巧車身，靈活推動街頭宣傳。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">街頭派發 · 社區推廣 · 偶像應援</p><a class="p3-vehicle-more" href="/mini-promo-van/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Display Truck 展示廣告車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_DISPLAY_TRUCK.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">BRAND DISPLAY</div><h3 class="p3-vehicle-name">Display Truck</h3><p class="p3-vehicle-zh">展示廣告車</p><p class="p3-vehicle-desc">大型車身展示，建立街頭視覺焦點。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">產品展示 · 品牌曝光 · 巡迴推廣</p><a class="p3-vehicle-more" href="/display-truck/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Small Truck 小型流動廣告車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_SMALL_TRUCK.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">LOCAL VISIBILITY</div><h3 class="p3-vehicle-name">Small Truck</h3><p class="p3-vehicle-zh">小型流動廣告車</p><p class="p3-vehicle-desc">流動車身廣告，擴展地區曝光。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">地區宣傳 · 車身廣告 · 品牌曝光</p><a class="p3-vehicle-more" href="/small-truck/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Volkswagen T2 復古廣告車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_VOLKSWAGEN_T2.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">RETRO ACTIVATION</div><h3 class="p3-vehicle-name">Volkswagen T2</h3><p class="p3-vehicle-zh">復古廣告車</p><p class="p3-vehicle-desc">復古車型，營造特色品牌體驗。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">主題活動 · 打卡互動 · 品牌推廣</p><a class="p3-vehicle-more" href="/volkswagen-t2/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Ice-Cream Truck 雪糕車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_ICE_CREAM_TRUCK.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">SAMPLING EXPERIENCE</div><h3 class="p3-vehicle-name">Ice-Cream Truck</h3><p class="p3-vehicle-zh">雪糕車</p><p class="p3-vehicle-desc">結合試食與互動，帶動品牌體驗。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">產品試食 · 街頭派發 · 消費者互動</p><a class="p3-vehicle-more" href="/ice-cream-truck/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Tram Parade 電車巡遊 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_TRAM_PARADE.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">CITY VISIBILITY</div><h3 class="p3-vehicle-name">Tram Parade</h3><p class="p3-vehicle-zh">電車巡遊</p><p class="p3-vehicle-desc">電車主題巡遊，擴大沿途品牌曝光。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">城市巡遊 · 節慶活動 · 品牌宣傳</p><a class="p3-vehicle-more" href="/tram-parade/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Crystal Bus 水晶巴士 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_CRYSTAL_BUS.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">MOBILE EXPERIENCE</div><h3 class="p3-vehicle-name">Crystal Bus</h3><p class="p3-vehicle-zh">水晶巴士</p><p class="p3-vehicle-desc">特色車廂空間，營造互動品牌體驗。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">品牌體驗 · 主題活動 · 特別企劃</p><a class="p3-vehicle-more" href="/crystal-bus/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Display Tricycle 品牌展示三輪車 — 商場與活動場地品牌展示示意" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_DISPLAY_TRICYCLE.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">COMPACT ACTIVATION</div><h3 class="p3-vehicle-name">Display Tricycle</h3><p class="p3-vehicle-zh">品牌展示三輪車</p><p class="p3-vehicle-desc">商場快閃、品牌展示與產品派發。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">商場活動 · 品牌快閃 · 產品派發</p><a class="p3-vehicle-more" href="/display-tricycle/">了解更多</a></div></div></article></div>
+<div class="mg-slider-reveal" data-mg-reveal="right"><div aria-label="九款車型，左右滑動瀏覽" class="format-grid" id="format-slider" role="region" tabindex="0"><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Moving Showroom 流動廣告車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_MOVING_SHOWROOM.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">BRAND EXPERIENCE</div><h3 class="p3-vehicle-name">Moving Showroom</h3><p class="p3-vehicle-zh">流動廣告車</p><p class="p3-vehicle-desc">流動展示與交流，打造品牌體驗。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">新品發佈 · 產品展示 · 客戶體驗</p><a class="p3-vehicle-more" href="/moving-showroom/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Mini Promo Van 迷你宣傳車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_MINI_PROMO_VAN.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">STREET ACTIVATION</div><h3 class="p3-vehicle-name">Mini Promo Van</h3><p class="p3-vehicle-zh">迷你宣傳車</p><p class="p3-vehicle-desc">小巧車身，靈活推動街頭宣傳。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">街頭派發 · 社區推廣 · 偶像應援</p><a class="p3-vehicle-more" href="/mini-promo-van/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Display Truck 展示廣告車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_DISPLAY_TRUCK.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">BRAND DISPLAY</div><h3 class="p3-vehicle-name">Display Truck</h3><p class="p3-vehicle-zh">展示廣告車</p><p class="p3-vehicle-desc">大型車身展示，建立街頭視覺焦點。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">產品展示 · 品牌曝光 · 巡迴推廣</p><a class="p3-vehicle-more" href="/display-truck/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Small Truck 小型流動廣告車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_SMALL_TRUCK.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">LOCAL VISIBILITY</div><h3 class="p3-vehicle-name">Small Truck</h3><p class="p3-vehicle-zh">小型流動廣告車</p><p class="p3-vehicle-desc">流動車身廣告，擴展地區曝光。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">地區宣傳 · 車身廣告 · 品牌曝光</p><a class="p3-vehicle-more" href="/small-truck/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Volkswagen T2 復古廣告車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_VOLKSWAGEN_T2.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">RETRO ACTIVATION</div><h3 class="p3-vehicle-name">Volkswagen T2</h3><p class="p3-vehicle-zh">復古廣告車</p><p class="p3-vehicle-desc">復古車型，營造特色品牌體驗。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">主題活動 · 打卡互動 · 品牌推廣</p><a class="p3-vehicle-more" href="/volkswagen-t2/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Ice-Cream Truck 雪糕車 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_ICE_CREAM_TRUCK.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">SAMPLING EXPERIENCE</div><h3 class="p3-vehicle-name">Ice-Cream Truck</h3><p class="p3-vehicle-zh">雪糕車</p><p class="p3-vehicle-desc">結合試食與互動，帶動品牌體驗。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">產品試食 · 街頭派發 · 消費者互動</p><a class="p3-vehicle-more" href="/ice-cream-truck/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Tram Parade 電車巡遊 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_TRAM_PARADE.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">CITY VISIBILITY</div><h3 class="p3-vehicle-name">Tram Parade</h3><p class="p3-vehicle-zh">電車巡遊</p><p class="p3-vehicle-desc">電車主題巡遊，擴大沿途品牌曝光。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">城市巡遊 · 節慶活動 · 品牌宣傳</p><a class="p3-vehicle-more" href="/tram-parade/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Crystal Bus 水晶巴士 車型展示" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_CRYSTAL_BUS.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">MOBILE EXPERIENCE</div><h3 class="p3-vehicle-name">Crystal Bus</h3><p class="p3-vehicle-zh">水晶巴士</p><p class="p3-vehicle-desc">特色車廂空間，營造互動品牌體驗。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">品牌體驗 · 主題活動 · 特別企劃</p><a class="p3-vehicle-more" href="/crystal-bus/">了解更多</a></div></div></article><article class="format-card p3-vehicle-card"><div class="p3-vehicle-frame"><img alt="MEGURI Display Tricycle 品牌展示三輪車 — 商場與活動場地品牌展示示意" decoding="async" height="900" loading="lazy" src="/images/HOME_OUR_VEHICLES_DISPLAY_TRICYCLE.webp" width="1200"/></div><div class="p3-vehicle-copy"><div class="p3-eyebrow">COMPACT ACTIVATION</div><h3 class="p3-vehicle-name">Display Tricycle</h3><p class="p3-vehicle-zh">品牌展示三輪車</p><p class="p3-vehicle-desc">商場快閃、品牌展示與產品派發。</p><div class="p3-best-label">BEST FOR</div><div class="p3-best-row"><p class="p3-vehicle-best">商場活動 · 品牌快閃 · 產品派發</p><a class="p3-vehicle-more" href="/display-tricycle/">了解更多</a></div></div></article></div></div>
 </section></div><section aria-labelledby="p2-gi-title" class="section shell p2-gi" id="global-inspiration">
 <div class="section-head"><h2 id="p2-gi-title">GLOBAL <span>INSPIRATION</span></h2></div>
 <div class="p2-gi-grid">
@@ -1604,5 +1628,44 @@ function gtag_report_conversion(url) {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
   document.addEventListener('click', (event) => { if (!panel.hidden && !header.contains(event.target)) setOpen(false); });
   window.addEventListener('resize', () => { if (window.innerWidth > 640) setOpen(false); });
-})();</script></body>
+})();</script>
+<script>
+/* MEGURI Motion System v1.1 — viewport-height trigger; once per page load. */
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches)return;
+ const mapping=[
+  ['#about .section-head, #process .section-head, #formats .section-head h2, #global-inspiration .section-head, #guides-home .section-head, #faq .section-head, #enquiry h2','up'],
+  ['#about .pillar-card','right',100],
+  ['#process .process-photo, #process .process-step','up'],
+  ['#global-inspiration .p2-gi-card','up',100],
+  ['#global-inspiration .p2-gi-actions, #guides-home .guides-home-list, #guides-home .guides-home-all, #faq .p3-faq-grid, #faq .p3-faq-cta, #enquiry .form-card','fade'],
+  ['#enquiry .enquiry-copy > :not(h2)','fade']
+ ];
+ for(const [selector,type,stagger] of mapping) {
+  document.querySelectorAll(selector).forEach((el,i)=>{
+   el.dataset.mgReveal=type;
+   if(stagger) el.style.setProperty('--mg-delay',Math.min(i*stagger,240)+'ms');
+  });
+ }
+ const targets=[...document.querySelectorAll('[data-mg-reveal]')];
+ const pending=new Set(); let frame=0;
+ const viewport=()=>window.visualViewport ? window.visualViewport.height : window.innerHeight;
+ const clear=el=>{pending.delete(el);el.classList.remove('mg-pending','mg-entering');};
+ const reveal=(el,animate)=>{clear(el);if(!animate||reduced.matches)return;el.classList.add('mg-entering');const finish=()=>el.classList.remove('mg-entering');el.addEventListener('animationend',finish,{once:true});setTimeout(finish,3000);};
+ const check=()=>{frame=0;const edge=viewport()*.8;for(const el of pending){const r=el.getBoundingClientRect();if(r.top<=edge)reveal(el,r.bottom>0);}};
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(check);};
+ try {
+  for(const el of targets){if(el.getBoundingClientRect().top>viewport()*.8){pending.add(el);el.classList.add('mg-pending');}}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule,{passive:true});window.visualViewport.addEventListener('scroll',schedule,{passive:true});}
+  document.addEventListener('focusin',e=>{const el=e.target.closest('[data-mg-reveal]');if(el)clear(el);});
+  const change=()=>{if(reduced.matches)targets.forEach(clear);};
+  if(reduced.addEventListener)reduced.addEventListener('change',change);else if(reduced.addListener)reduced.addListener(change);
+  window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule);schedule();
+ }catch(error){targets.forEach(clear);}
+})();
+</script>
+</body>
 </html>
