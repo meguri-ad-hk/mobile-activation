@@ -1375,6 +1375,25 @@ body
 @media(prefers-reduced-motion:reduce){.ms-service *{scroll-behavior:auto}}
 
 @media (min-width:641px) and (max-width:767px){header.topbar .nav{gap:8px}header.topbar .logo{width:128px}header.topbar .nav-links{gap:8px}header.topbar .nav-cta{padding:8px 12px;font-size:.8rem}}
+/* Vehicle cross-navigation: uses existing vehicle typography and section tokens. */
+.ms-service .ms-explore-grid,.ms-service .ms-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--v2-space-md)}
+.ms-service .ms-explore-grid a{display:flex;align-items:center;min-height:48px;padding:12px 0;border-bottom:1px solid var(--v2-rule);font-size:1rem;font-weight:700;line-height:1.4;color:var(--v2-ink);text-decoration:none;transition:color .2s,border-color .2s}
+.ms-service .ms-explore-grid a:hover,.ms-service .ms-explore-grid a:focus-visible{color:var(--pink);border-color:var(--pink)}
+.ms-service .ms-guide-card{display:block;min-width:0;color:var(--v2-ink);text-decoration:none}
+.ms-service .ms-guide-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--v2-rule);border-radius:0}
+.ms-service .ms-guide-card h3{margin:12px 0 0;font-size:1rem;font-weight:700;line-height:1.4;overflow-wrap:break-word}
+.ms-service .ms-guide-card:hover,.ms-service .ms-guide-card:focus-visible{color:var(--pink)}
+@media(max-width:640px){.ms-service .ms-explore-grid,.ms-service .ms-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.ms-service .ms-guide-grid{row-gap:var(--v2-space-md)}.ms-service .ms-explore-grid a,.ms-service .ms-guide-card h3{font-size:.94rem}.ms-service .ms-guide-card h3{margin-top:10px}}
+
+/* Vehicle hero motion: v1.3 parameters, independent of scroll reveal. */
+.ms-service .ms-hero-image img{--ms-hero-scale:1.07;transform-origin:center center;animation:msHeroZoom 7s ease-out both;}
+@keyframes msHeroZoom{from{transform:scale(1)}to{transform:scale(var(--ms-hero-scale))}}
+@media(max-width:767px){.ms-service .ms-hero-image img{--ms-hero-scale:1.05}}
+.ms-service .ms-guide-media{display:block;overflow:hidden;aspect-ratio:16/9}
+.ms-service .ms-guide-media img{transition:transform .45s ease;}
+@media(hover:hover) and (pointer:fine){.ms-service .ms-guide-card:hover img{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.ms-service .ms-hero-image img{animation:none;transform:none}.ms-service .ms-guide-media img{transition:none;transform:none!important}}
+
 </style>
 <style id="meguri-motion-v11">/* MEGURI Motion System v1.1: independent entrance effects; no layout changes. */
 [data-mg-reveal] {--mg-x:0px;--mg-y:0px;--mg-duration:1650ms;--mg-delay:0ms;}
@@ -1430,9 +1449,11 @@ body {overflow-x:clip;}
 <div class="p3-faq-grid"><article class="p3-faq-card"><h3>電車巡遊可以指定香港任何地區嗎？</h3><p>不能直接作此假設。電車按既定營運路網運作，具體路線及時段須由相關營運安排決定。</p></article><article class="p3-faq-card"><h3>電車廣告適合做品牌快閃嗎？</h3><p>可用作品牌視覺與城市宣傳的一部分，但快閃活動及互動環節是否可行，須按實際營運及場地條件核對。</p></article><article class="p3-faq-card"><h3>電車車身包裝需要甚麼準備？</h3><p>需先確認可用車型、車身尺寸、設計規範、製作與相關審批流程，不能沿用一般貨車的規格。</p></article><article class="p3-faq-card"><h3>電車巡遊的活動效果如何評估？</h3><p>可從沿線宣傳目標、展示時段及適當的活動觀察指標入手，但不能單靠圖片或推算保證曝光數字。</p></article></div>
 <div class="p3-faq-cta"><a class="p3-faq-more" href="/faq.html">查看更多常見問題 </a></div>
 </div></section>
+<section aria-labelledby="ms-explore" class="ms-section" id="explore-vehicles"><div class="shell"><h2 class="ms-heading" id="ms-explore">EXPLORE <span>VEHICLES</span></h2><div class="ms-explore-grid"><a href="/moving-showroom/">流動展示車</a><a href="/mini-promo-van/">迷你宣傳車</a><a href="/display-truck/">展示廣告車</a><a href="/small-truck/">小型流動廣告車</a><a href="/volkswagen-t2/">Volkswagen T2</a><a href="/ice-cream-truck/">雪糕車</a><a href="/crystal-bus/">水晶巴士</a><a href="/display-tricycle/">品牌展示三輪車</a></div></div></section>
+<section aria-labelledby="ms-related" class="ms-section ms-section--soft" id="related-guides"><div class="shell"><h2 class="ms-heading" id="ms-related">RELATED <span>GUIDES</span></h2><div class="ms-guide-grid"><a class="ms-guide-card" href="/guides/parade.html"><span class="ms-guide-media"><img alt="品牌巡遊與流動曝光" height="1080" loading="lazy" src="/images/carousel.2.webp" width="1920"/></span><h3>品牌巡遊與流動曝光</h3></a><a class="ms-guide-card" href="/guides/vehicle-production.html"><span class="ms-guide-media"><img alt="流動廣告車的車身設計與製作" height="1080" loading="lazy" src="/images/carousel.2.webp" width="1920"/></span><h3>流動廣告車的車身設計與製作</h3></a><a class="ms-guide-card" href="/guides/ooh-comparison.html"><span class="ms-guide-media"><img alt="流動廣告車與傳統戶外廣告的分別" height="1080" loading="lazy" src="/images/carousel.2.webp" width="1920"/></span><h3>流動廣告車與傳統戶外廣告的分別</h3></a></div></div></section>
 <section aria-labelledby="ms-enquiry" class="ms-section" id="enquiry"><div class="shell ms-enquiry-layout">
 <div><h2 class="ms-heading" id="ms-enquiry">VEHICLE <span>ENQUIRY</span></h2><p>提供宣傳主題、預計日期及目標地區，評估電車巡遊安排。</p></div>
-<div class="ms-section-actions"><a class="ms-cta ms-cta--secondary" href="/#formats">其他廣告車款 </a><a class="ms-cta ms-cta--primary" href="https://wa.me/85284826854?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20MEGURI%20Tram%20Parade%E3%80%82" onclick="return gtag_report_conversion(this.href)" rel="noopener noreferrer" target="_blank">WhatsApp 查詢 </a></div>
+<div class="ms-section-actions"><a class="ms-cta ms-cta--primary" href="https://wa.me/85284826854?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A2%20MEGURI%20Tram%20Parade%E3%80%82" onclick="return gtag_report_conversion(this.href)" rel="noopener noreferrer" target="_blank">WhatsApp 查詢 </a></div>
 </div></section></main><footer>
 <div aria-label="網站導覽與車型介紹" class="meguri-footer-sitemap shell"><div class="meguri-footer-sitemap-inner"><nav aria-label="網站導覽"><h2>網站導覽</h2><div class="meguri-footer-sitemap-links"><a href="/">首頁</a><a href="/#about">服務特色</a><a href="/#formats">廣告車款</a><a href="/#global-inspiration">靈感案例</a><a href="/#process">啟動流程</a><a href="/faq.html">常見問題</a><a href="/guides/">推廣指南</a><a href="/#enquiry">聯絡我們</a></div></nav><nav aria-label="車型介紹"><h2>車型介紹</h2><div class="meguri-footer-sitemap-links"><a href="/moving-showroom/">流動廣告車</a><a href="/display-truck/">展示廣告車</a><a href="/small-truck/">小型流動廣告車</a><a href="/mini-promo-van/">迷你宣傳車</a><a href="/volkswagen-t2/">Volkswagen T2 復古廣告車</a><a href="/ice-cream-truck/">雪糕車</a><a href="/tram-parade/">電車巡遊</a><a href="/crystal-bus/">水晶巴士</a><a href="/display-tricycle/">品牌展示三輪車</a></div></nav></div></div><div class="footer-inner shell">
 <div class="footer-brand"><a aria-label="MEGURI 首頁" class="logo" href="/#top"><img alt="MEGURI" height="146" loading="lazy" src="/images/meguri-header-logo-tight.png" width="865"/></a></div>
@@ -1483,7 +1504,7 @@ function gtag_report_conversion(url) {
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  if(reduced.matches)return;
- const mapping=[["#features > .shell","right"],["#planning > .shell","up"],["#faq > .shell, #enquiry > .shell","fade"]];
+ const mapping=[["#features > .shell","right"],["#planning > .shell","up"],["#faq > .shell, #explore-vehicles > .shell, #related-guides > .shell, #enquiry > .shell","fade"]];
  for(const [selector,type,stagger] of mapping) {
   document.querySelectorAll(selector).forEach((el,i)=>{
    el.dataset.mgReveal=type;
