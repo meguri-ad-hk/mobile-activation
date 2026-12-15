@@ -187,3 +187,6 @@ body main #global-inspiration .p2-gi-actions .mg-text-cta{margin-left:auto;}
 @media(max-width:640px){
  body main #global-inspiration .p2-gi-actions.mg-text-actions{gap:10px 16px;}
 }
+
+/* v1.3.2 — reusable editorial synopsis, following the existing content role. */
+body main .mg-editorial-header .mg-editorial-synopsis{font-family:var(--mg-font-content);font-size:var(--mg-type-body);font-weight:400;line-height:var(--mg-type-body-line);letter-spacing:0;color:var(--mg-type-meta-color);margin:var(--mg-editorial-meta-gap) 0 0;text-align:left;max-width:none;}
