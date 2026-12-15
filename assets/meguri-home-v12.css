@@ -1516,7 +1516,15 @@ main :is(#why-meguri,.mg-value-section) .mg-value-grid .mg-value-point p{font-si
 @media(min-width:641px) and (max-width:900px){:root{--mg-value-desktop-title:clamp(1.45rem,2.4vw,2.35rem);--mg-value-desktop-row-gap:32px;--mg-value-desktop-column-gap:32px;}}
 
 /* Value proposition mobile: consistent two-line heading blocks and expanded copy. */
-@media(max-width:640px){.mg-value-grid .mg-value-title{font-size:clamp(.875rem,3.7vw,1.22rem)!important;letter-spacing:0!important;line-height:1.2!important;min-height:2.4em;} .mg-value-grid .mg-value-point p{line-height:1.65!important;line-break:strict;word-break:normal;text-wrap:pretty;}}
+@media(max-width:640px){
+ main :is(#why-meguri,.mg-value-section){--mg-value-mobile-title:clamp(1.125rem,5.65vw,1.5rem);--mg-value-mobile-title-line:1.15;--mg-value-mobile-description-gap:10px;}
+ main :is(#why-meguri,.mg-value-section) .mg-value-grid{grid-template-columns:repeat(var(--mg-value-columns),minmax(0,1fr));gap:24px 16px;align-items:start;}
+ main :is(#why-meguri,.mg-value-section) .mg-value-grid .mg-value-point{min-width:0;border:0;padding:0;background:transparent;}
+ main :is(#why-meguri,.mg-value-section) .mg-value-grid .mg-value-title{font-family:Impact,"Arial Narrow","Liberation Sans Narrow","Arial Black",Arial,sans-serif;font-size:var(--mg-value-mobile-title);font-weight:700;letter-spacing:0;line-height:var(--mg-value-mobile-title-line);margin:0 0 var(--mg-value-mobile-description-gap);min-height:2.3em;}
+ main :is(#why-meguri,.mg-value-section) .mg-value-title span{display:block;white-space:nowrap;}
+ main :is(#why-meguri,.mg-value-section) .mg-value-grid .mg-value-point p{font-family:var(--mg-font-content);font-size:var(--mg-type-body);font-weight:400;line-height:var(--mg-type-body-line);margin:0;line-break:strict;word-break:normal;text-wrap:pretty;}
+ main :is(#why-meguri,.mg-value-section) .mg-value-grid .mg-value-point p.mg-punctuation-copy .mg-clause:not(.mg-clause-long){text-wrap:balance;}
+}
 
 /* v1.2 — fixed mobile hero lockup and compact case card. */
 @media(max-width:640px){
