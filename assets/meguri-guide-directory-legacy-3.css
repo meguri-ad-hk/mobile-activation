@@ -1,0 +1,37 @@
+/* Directory-only composition; inherits approved Article Master components and tokens. */
+.guide-directory .directory-hero{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:center;gap:var(--v2-space-lg);padding:var(--v2-section-desktop) 0}
+.guide-directory .directory-title{font-size:clamp(2.5rem,5vw,4.9rem);line-height:1.04;margin:0 0 var(--v2-space-sm)}
+.guide-directory .directory-subtitle{font-size:1.25rem;font-weight:800;color:var(--v2-ink);margin:0 0 var(--v2-space-sm);line-height:1.4;text-wrap:balance}
+.guide-directory .directory-hero figure{margin:0;aspect-ratio:16/9;background:var(--v2-soft-surface);border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.guide-directory .directory-hero img{display:block;width:100%;height:100%;object-fit:cover;min-height:0}
+
+.guide-directory .directory-feature{color:inherit;text-decoration:none;display:block;margin-top:var(--v2-space-md);padding-top:var(--v2-space-md);border-top:1px solid var(--v2-rule)}
+.guide-directory .directory-feature h2{font-family:inherit;font-stretch:normal;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.3;letter-spacing:0;color:var(--v2-ink);font-weight:700;margin:0;text-wrap:balance;line-break:strict}
+.guide-directory .directory-feature:is(:hover,:focus-visible),.guide-directory .directory-feature:is(:hover,:focus-visible) h2{color:var(--pink);text-decoration:none}
+.guide-directory .directory-feature:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.guide-directory .directory-feature-copy p{font-size:.96rem;line-height:1.6;color:var(--v2-body);margin:0;text-wrap:pretty}
+.guide-directory .directory-index{padding:0}
+.guide-directory .directory-group{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:var(--v2-space-lg);padding:var(--v2-section-desktop) 0}
+
+/* Full-width alternating surface, following the homepage section rhythm. */
+
+.guide-directory .directory-band:nth-child(odd){background:#f8f7f8}
+
+.guide-directory .directory-group-heading .ms-heading{margin-bottom:var(--v2-space-sm)}
+.guide-directory .directory-group-heading p{margin:0;font-size:.96rem;color:var(--v2-body)}
+.guide-directory .directory-link:first-child{padding-top:0}
+.guide-directory .directory-link:last-child{border-bottom:0;padding-bottom:0}
+.guide-directory .directory-link-copy{display:block;min-width:0}
+.guide-directory .directory-link-title{display:block}
+.guide-directory .directory-link-desc{display:block;font-size:.9rem;font-weight:400;line-height:1.6;color:var(--v2-body);margin-top:4px;text-wrap:pretty}
+.guide-directory .directory-vehicle{margin-top:0;padding-top:var(--v2-space-lg);padding-bottom:var(--v2-space-lg)}
+@media(max-width:640px){
+.guide-directory .directory-hero{grid-template-columns:1fr;gap:var(--v2-space-md);padding:var(--v2-space-md) 0 var(--v2-section-mobile)}
+.guide-directory .directory-hero figure{grid-row:1;border-radius:10px}
+.guide-directory .directory-title{font-size:clamp(2.2rem,9vw,3rem)}
+.guide-directory .directory-subtitle{font-size:1.1rem}
+.guide-directory .directory-feature{margin-top:var(--v2-space-sm);padding-top:var(--v2-space-sm)}
+.guide-directory .directory-feature h2{font-size:1.25rem;line-height:1.35}
+
+.guide-directory .directory-group{grid-template-columns:1fr;gap:var(--v2-space-md);padding:var(--v2-section-mobile) 0}
+}

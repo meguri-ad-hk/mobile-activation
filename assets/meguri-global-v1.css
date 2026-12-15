@@ -1,0 +1,64 @@
+
+/* MEGURI Typography System v1.0 — shared content roles, not section-specific sizes. */
+:root{
+ --mg-font-content:Arial,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif;
+ --mg-type-card-title:1.375rem;--mg-type-card-line:1.25;
+ --mg-type-body:0.9375rem;--mg-type-body-line:1.65;
+ --mg-type-label:0.8125rem;--mg-type-label-line:1.45;--mg-type-label-track:.06em;
+ --mg-type-meta:0.8125rem;--mg-type-meta-line:1.45;
+ --mg-type-note:0.75rem;
+ --mg-type-link:0.9375rem;--mg-type-link-line:1.5;
+ --mg-type-label-color:var(--pink);--mg-type-meta-color:#655d63;
+}
+/* Use the same class for new components. Existing markup is mapped during migration. */
+main .mg-type-title,main #about .pillar-info h3,main #formats .p3-vehicle-name,main #global-inspiration .p2-gi-head h3{
+ font-family:var(--mg-font-content);font-size:var(--mg-type-card-title);font-weight:800;line-height:var(--mg-type-card-line);letter-spacing:0;
+}
+main .mg-type-label,main #about .pillar-best strong,main #formats :is(.p3-eyebrow,.p3-best-label),main #global-inspiration .p2-gi-number{
+ font-family:var(--mg-font-content);font-size:var(--mg-type-label);font-weight:700;line-height:var(--mg-type-label-line);letter-spacing:var(--mg-type-label-track);color:var(--mg-type-label-color);text-transform:uppercase;
+}
+main .mg-type-meta,main #global-inspiration .p2-gi-type{
+ font-family:var(--mg-font-content);font-size:var(--mg-type-meta);font-weight:500;line-height:var(--mg-type-meta-line);letter-spacing:0;color:var(--mg-type-meta-color);
+}
+main .mg-type-subtitle,main #about .pillar-zh,main #formats .p3-vehicle-zh{
+ font-family:var(--mg-font-content);font-size:var(--mg-type-body);font-weight:700;line-height:1.45;letter-spacing:0;color:var(--mg-type-meta-color);
+}
+main .mg-type-body,main #about .pillar-best,main #formats .p3-best-row .p3-vehicle-best,main #global-inspiration .p2-gi-body p{
+ font-family:var(--mg-font-content);font-size:var(--mg-type-body);font-weight:400;line-height:var(--mg-type-body-line);letter-spacing:0;
+}
+main .mg-type-link,main #formats .p3-best-row .p3-vehicle-more,main #faq .p3-faq-more,main .mg-text-actions .mg-text-cta,main #guides-home .mg-text-actions .mg-text-cta{
+ font-family:var(--mg-font-content);font-size:var(--mg-type-link);font-weight:700;line-height:var(--mg-type-link-line);letter-spacing:0;text-underline-offset:5px;
+}
+main .mg-type-note,main #global-inspiration .p2-gi-disclaimer{
+ font-family:var(--mg-font-content);font-size:var(--mg-type-note);font-weight:400;line-height:1.5;letter-spacing:0;color:#6b646a;
+}
+/* Retain approved card layouts; labels align to their own content line. */
+main #about .pillar-best strong{display:block;margin-bottom:6px;}
+main #formats .p3-eyebrow{min-height:1.45em;}
+@media(max-width:640px){:root{--mg-type-card-title:1.25rem;}}
+
+
+/* MEGURI Global Design System v1.0 — production migration */
+:root{--mg-surface-white:#fff;--mg-surface-pink:#fff4f9;--mg-surface-neutral:#f8f7f8;--mg-text-cta-space:24px;--mg-text-cta-underline:5px;--v2-section-desktop:64px;--v2-section-mobile:40px;--v2-section-head-gap:26px;--mg-copy-line:1.65;--mg-image-gap:14px;--mg-copy-gap:8px;--mg-item-gap:24px;--mg-brand-pink:#ff008c;}
+@media(max-width:640px){:root{--mg-text-cta-space:20px;--v2-section-head-gap:20px;--mg-image-gap:12px;--mg-copy-gap:7px;--mg-item-gap:22px;}}
+body.mg-subpage main :is(p,li){line-break:strict;word-break:normal;text-wrap:pretty;}
+body.mg-subpage main :is(.ms-section--soft,.gi-case.soft){background:var(--mg-surface-pink);}
+body.mg-subpage main :is(.ms-section,.gi-case){padding-block:var(--v2-section-desktop);}
+body.mg-subpage main :is(.ms-section,.gi-case) :is(.ms-heading,.section-head){margin-bottom:var(--v2-section-head-gap);}
+@media(max-width:640px){body.mg-subpage main :is(.ms-section,.gi-case){padding-block:var(--v2-section-mobile);}}
+/* Header is transparent only over the homepage's photographic hero; all other pages have readable chrome. */
+body.mg-subpage header.topbar{background:rgba(255,255,255,.89);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 #17141712;transition:background .25s,backdrop-filter .25s;}
+body.mg-subpage header.topbar .nav{padding-top:0;min-height:72px;}
+body.mg-subpage header.topbar .nav-links a,body.mg-subpage header.topbar .mobile-menu-toggle{color:#171417;text-shadow:none;}
+@media(max-width:640px){body.mg-subpage header.topbar .nav{min-height:64px;}}
+/* No new rounded cards; retain circular functional icons. */
+body.mg-subpage main :is(.ms-cta,.pill,.qcard,.bottom-cta,.ms-guide-card,.ms-planning-card,.guide-link,.directory-feature,.directory-link,.cta){border-radius:0;}
+body.mg-subpage main .mg-text-actions{display:flex;align-items:baseline;justify-content:flex-end;flex-wrap:wrap;gap:8px 24px;margin:var(--mg-text-cta-space) 0 0;padding:0;}
+body.mg-subpage main .mg-text-actions .mg-text-cta{display:inline-block;margin:0 0 0 auto;padding:0;border:0;text-align:right;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--mg-text-cta-underline);color:var(--mg-brand-pink);}
+
+body.mg-subpage main :is(.mg-type-label,.guide-label,.ms-eyebrow,.gi-kicker,.eyebrow){font-family:var(--mg-font-content);font-size:var(--mg-type-label);font-weight:700;line-height:var(--mg-type-label-line);letter-spacing:var(--mg-type-label-track);color:var(--mg-brand-pink);text-transform:uppercase;font-stretch:normal;}
+body.mg-subpage main :is(.mg-type-meta,.gi-case-subtitle){font-family:var(--mg-font-content);font-size:var(--mg-type-meta);font-weight:500;line-height:var(--mg-type-meta-line);letter-spacing:0;color:var(--mg-type-meta-color);}
+body.mg-subpage main :is(.mg-type-title,.guide-link-title,.ms-guide-card h3,.ms-planning-card h3,.qcard h3,.p3-faq-card h3){font-family:var(--mg-font-content);font-size:var(--mg-type-card-title);font-weight:800;line-height:var(--mg-type-card-line);letter-spacing:0;}
+body.mg-subpage main :is(.mg-type-body,.ms-intro-body,.guide-balance-copy,.ms-planning-card p,.qcard p,.p3-faq-card p,.gi-case p:not(.gi-kicker):not(.gi-case-subtitle):not(.gi-related)){font-family:var(--mg-font-content);font-size:var(--mg-type-body);font-weight:400;line-height:var(--mg-type-body-line);letter-spacing:0;}
+body.mg-subpage main :is(.mg-type-link,.mg-text-cta,.p3-faq-more,.inline-reference,.gi-related a){font-family:var(--mg-font-content);font-size:var(--mg-type-link);font-weight:700;line-height:var(--mg-type-link-line);letter-spacing:0;text-underline-offset:5px;}
+body.mg-subpage main :is(.mg-type-note){font-family:var(--mg-font-content);font-size:var(--mg-type-note);font-weight:400;line-height:1.5;letter-spacing:0;}

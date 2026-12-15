@@ -1,0 +1,20 @@
+/* MEGURI Motion System v1.1: independent entrance effects; no layout changes. */
+[data-mg-reveal] {--mg-x:0px;--mg-y:0px;--mg-duration:1650ms;--mg-delay:0ms;}
+[data-mg-reveal="right"] {--mg-x:32px;--mg-duration:1800ms;}
+[data-mg-reveal="up"] {--mg-y:24px;--mg-duration:1700ms;}
+#formats [data-mg-reveal="right"] {--mg-duration:1950ms;}
+[data-mg-reveal].mg-pending {opacity:0;}
+[data-mg-reveal].mg-entering {animation:mg-reveal var(--mg-duration) cubic-bezier(.4,0,.2,1) var(--mg-delay) both;}
+@keyframes mg-reveal {from {opacity:0;transform:translate3d(var(--mg-x),var(--mg-y),0);} to {opacity:1;transform:translate3d(0,0,0);}}
+/* Contain transient horizontal displacement without touching the swipe track. */
+body {overflow-x:clip;}
+@media(max-width:767px) {
+ [data-mg-reveal] {--mg-duration:1800ms;--mg-delay:0ms!important;}
+ [data-mg-reveal="right"] {--mg-x:16px;--mg-duration:1950ms;}
+ [data-mg-reveal="up"] {--mg-y:16px;--mg-duration:1750ms;}
+ #formats [data-mg-reveal="right"] {--mg-duration:1950ms;}
+}
+@media(prefers-reduced-motion:reduce) {
+ [data-mg-reveal].mg-pending,[data-mg-reveal].mg-entering {opacity:1;animation:none;transform:none;}
+ #formats .p3-vehicle-card {transition:none;}
+}

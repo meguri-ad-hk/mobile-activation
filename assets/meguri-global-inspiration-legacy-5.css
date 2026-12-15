@@ -1,0 +1,15 @@
+/* Header navigation component — aligned with MEGURI master */
+header.topbar .nav{min-height:76px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:nowrap}
+header.topbar .logo{width:162px;height:42px;flex:none;display:block;overflow:hidden}
+header.topbar .logo img{width:100%;height:100%;object-fit:contain;display:block}
+header.topbar .nav-links{display:flex;gap:26px;align-items:center;order:0;width:auto;overflow:visible;padding:0}
+header.topbar .nav-links a{font-size:.9rem;font-weight:700;white-space:nowrap;text-decoration:none;color:#111}
+header.topbar .nav-links a:hover,header.topbar .nav-links a:focus-visible{color:var(--pink)}
+header.topbar .nav-cta{min-height:42px;padding:8px 19px;display:inline-flex;align-items:center;justify-content:center;font-size:.875rem;white-space:nowrap}
+header.topbar .mobile-menu-toggle{display:none;border:0;background:transparent;color:#111;cursor:pointer;width:44px;height:44px;flex:0 0 44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:9px;border-radius:4px}
+header.topbar .menu-stroke{width:21px;height:2px;background:currentColor;border-radius:1px;display:block}
+header.topbar .mobile-menu-toggle:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+header.topbar .mobile-nav-panel[hidden]{display:none!important}header.topbar .mobile-nav-panel{display:none}
+@media(max-width:900px){header.topbar .nav-links{gap:14px}header.topbar .nav-links a{font-size:.8rem}}
+@media(max-width:640px){header.topbar .nav{min-height:65px;padding-top:12px;gap:8px}header.topbar .logo{width:128px;height:35px}header.topbar .nav-links{display:none}header.topbar .nav-cta{min-height:40px;font-size:.8rem;padding:8px 13px}header.topbar .mobile-menu-toggle{display:flex}header.topbar .mobile-nav-panel:not([hidden]){display:block;position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 16px 26px rgba(25,15,22,.12);max-height:calc(100svh - 80px);overflow-y:auto}header.topbar .mobile-nav-items{display:flex;flex-direction:column;padding:12px 24px 20px;gap:0}header.topbar .mobile-nav-items a{display:block;padding:14px 4px;border-bottom:1px solid #f1e8ee;text-decoration:none;color:#17151a;font-weight:700;font-size:1rem;line-height:1.35}header.topbar .mobile-nav-items a:hover,header.topbar .mobile-nav-items a:focus-visible{color:var(--pink)}}
+@media (min-width:641px) and (max-width:767px){header.topbar .nav{gap:8px}header.topbar .logo{width:128px}header.topbar .nav-links{gap:8px}header.topbar .nav-cta{padding:8px 12px;font-size:.8rem}}

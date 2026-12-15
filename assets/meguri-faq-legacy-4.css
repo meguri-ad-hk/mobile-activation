@@ -1,0 +1,48 @@
+
+
+/* MEGURI Phase 4 / Compact footer: layout-only overrides; preserves existing official branding and links */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Phase 4 approved floating WhatsApp: fixed contact entry on long service pages. */
+
+
+.meguri-whatsapp-float{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:100;display:grid;place-items:center;width:62px;height:62px;border:3px solid #fff;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 7px 23px rgba(0,0,0,.25);transition:transform .2s;text-decoration:none}
+
+
+.meguri-whatsapp-float:hover{transform:translateY(-4px)}
+
+
+.meguri-whatsapp-float svg{display:block;width:35px;height:35px}
+
+
+@media(max-width:640px){.meguri-whatsapp-float{right:15px;bottom:calc(15px + env(safe-area-inset-bottom));width:57px;height:57px}}
+
+
+@media(prefers-reduced-motion:reduce){.meguri-whatsapp-float{transition:none}}
+
+

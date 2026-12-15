@@ -1,0 +1,40 @@
+
+
+/* Service-page approved wordmark fix — preserve the Phase 4 master layout. */
+
+
+header.topbar .logo{
+  display:flex; align-items:center; flex:none; position:static;
+  width:188px; height:auto; min-height:0; overflow:visible;
+  text-decoration:none;
+}
+
+
+header.topbar .logo img{
+  display:block; position:static; transform:none;
+  width:100%; max-width:100%; height:auto; max-height:none;
+  object-fit:contain; object-position:left center;
+}
+
+
+
+
+
+
+
+
+
+
+@media(max-width:640px) { 
+header.topbar .logo{ width:144px; }
+ 
+ 
+ }
+
+
+
+
+/* Match approved homepage footer signature typography. */
+
+
+
