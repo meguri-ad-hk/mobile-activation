@@ -148,3 +148,42 @@ body.mg-subpage main .gi-case .mg-editorial-header p.mg-editorial-application.mg
 body main .gi-case figcaption.mg-image-note.mg-type-note{margin:0;}
 /* Page-root scopes ensure older page-template geometry cannot override the component token. */
 body.mg-subpage main :is(.ms-hero-image,.ms-cta--primary,.ms-planning-card),body.guide-page main .guide-hero figure,body.guide-directory main .directory-hero figure{border-radius:0;}
+
+/* v1.3.1 — section-level disclosure and desktop footer refinement. */
+body main #global-inspiration .p2-gi-actions.mg-text-actions{
+ display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+ gap:8px 24px;margin-top:var(--mg-text-cta-space);padding:0;
+}
+body main #global-inspiration .p2-gi-actions .p2-gi-disclaimer.mg-type-note{
+ flex:0 1 auto;max-width:100%;margin:0;padding:0;background:none;border:0;
+ color:#777177;font-family:var(--mg-font-content);font-size:var(--mg-type-note);
+ font-weight:400;line-height:1.5;letter-spacing:0;text-align:left;
+}
+body main #global-inspiration .p2-gi-actions .mg-text-cta{margin-left:auto;}
+/* Footer is a secondary navigation role. Keep mobile rules and all links intact. */
+@media(min-width:901px){
+ body footer{padding-bottom:18px;}
+ body footer .meguri-footer-sitemap{padding:20px 0 18px;margin-top:0;}
+ body footer .meguri-footer-sitemap-inner{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;align-items:start;}
+ body footer .meguri-footer-sitemap nav{min-width:0;}
+ body footer .meguri-footer-sitemap h2{font-family:var(--mg-font-content);font-size:14px;font-weight:700;line-height:1.4;letter-spacing:0;margin:0 0 6px;}
+ body footer .meguri-footer-sitemap-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px;}
+ body footer .meguri-footer-sitemap nav:first-child .meguri-footer-sitemap-links{grid-template-columns:repeat(2,minmax(0,1fr));}
+ body footer .meguri-footer-sitemap-links a{font-family:var(--mg-font-content);font-size:var(--mg-footer-link-size);font-weight:500;line-height:1.5;letter-spacing:0;color:#555157;opacity:1;min-width:0;}
+ body footer .meguri-footer-sitemap-links a:is(:hover,:focus-visible){color:var(--mg-brand-pink);text-decoration:underline;}
+ body footer .mg-footer-phrase{white-space:nowrap;}
+ body footer .footer-inner{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr) minmax(0,1.5fr);align-items:center;gap:18px;padding-top:12px;}
+ body footer .footer-brand .logo{width:110px;}
+ body footer .footer-contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;padding:0;border:0;}
+ body footer .footer-contact{font-family:var(--mg-font-content);font-size:12px;line-height:1.35;gap:6px;}
+ body footer .footer-contact strong,body footer .footer-contact small{font-size:inherit;line-height:inherit;}
+ body footer .footer-icon{width:28px;height:28px;}
+ body footer .footer-icon svg{width:18px;height:18px;}
+ body footer .footer-disclaimer{font-family:var(--mg-font-content);font-size:11px;line-height:1.5;font-weight:400;text-align:right;margin:0;padding:0;max-width:36ch;justify-self:end;border:0;}
+}
+@media(min-width:901px) and (max-width:1100px){
+ body footer .meguri-footer-sitemap-links{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:640px){
+ body main #global-inspiration .p2-gi-actions.mg-text-actions{gap:10px 16px;}
+}
